@@ -1,0 +1,2 @@
+g++ main.cpp render.cpp code.cpp dib.cpp func.cpp menu.cpp -o kimu -I/home/ezequiel/build/raylib/src -L/home/ezequiel/build/raylib/build -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
+
