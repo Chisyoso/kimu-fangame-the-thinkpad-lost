@@ -282,20 +282,14 @@ int main(){
 
         Vector2 mouseVirtual = {
             (mouse.x - offsetX) / scale,
-            (mouse.y - offsetY) / scale
-        };
+            (mouse.y - offsetY) / scale };
 
         // TELETRANSPORTE
-
         if(click() && frame == 0 && modo == 1 && mouseInside){
-
             frame = 60;
             bloq = false;
-
             ms = GetScreenToWorld2D(mouseVirtual, c);
-
             ms = {ms.x - 40, ms.y - 40};
-
             p = ms;
             k = p;
         }
@@ -312,86 +306,37 @@ int main(){
             }
 
             if(modo == 1){
-
                 BeginMode2D(c);
-
                     rendm();
-
                     codigp(k, &stade);
-
                     if(bloq){
                         DrawTextureRec(kimu1, sprite[2][dire], k, WHITE);
                     } else {
                         DrawTextureRec(kimu1, sprite[0][dire], k, WHITE);
                     }
-
                     if(frame == 0){
-                        DrawTextureEx(
-                            consola,
-                            (Vector2){k.x - 20, k.y - 20},
-                            0.0f,
-                            1.0f,
-                            WHITE
-                        );
+                        DrawTextureEx(consola, (Vector2){k.x - 20, k.y - 20}, 0.0f, 1.0f, WHITE);
                     }
-
                     if(frame > 30){
-                        DrawTextureEx(
-                            tp,
-                            (Vector2){
-                                k.x,
-                                k.y - static_cast<float>(frame) + 15.0f
-                            },
-                            0.0f,
-                            1.5f,
-                            WHITE
-                        );
+                        DrawTextureEx(tp, (Vector2){ k.x, k.y - static_cast<float>(frame) + 15.0f }, 0.0f, 1.5f,WHITE);
                     }
-
                 EndMode2D();
-
                 // HUD FUERA DE LA CAMARA
                 rends(vida);
-
             } else if(modo == 0){
-
                 menu(kimu, &modo);
-
             } else if(modo == 2){
-
                 gameover();
             }
-
         EndTextureMode();
 
         // MOSTRAR EN LA VENTANA REAL
-
         BeginDrawing();
-
             ClearBackground(BLACK);
-
-            DrawTexturePro(
-                virtualScreen.texture,
-
-                (Rectangle){
-                    0,
-                    0,
-                    (float)VIRTUAL_WIDTH,
-                    -(float)VIRTUAL_HEIGHT
-                },
-
-                (Rectangle){
-                    offsetX,
-                    offsetY,
-                    VIRTUAL_WIDTH * scale,
-                    VIRTUAL_HEIGHT * scale
-                },
-
-                (Vector2){0, 0},
-
-                0.0f,
-                WHITE
-            );
+            DrawTexturePro( virtualScreen.texture,
+                (Rectangle){0,0,(float)VIRTUAL_WIDTH,-(float)VIRTUAL_HEIGHT},
+                (Rectangle){offsetX, offsetY, VIRTUAL_WIDTH * scale, VIRTUAL_HEIGHT * scale },
+                (Vector2){0, 0}, 0.0f, WHITE);
 
         EndDrawing();
     }
